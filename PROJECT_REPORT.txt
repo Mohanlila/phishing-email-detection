@@ -1,0 +1,348 @@
+PHISHING EMAIL DETECTION MODEL
+PROJECT REPORT
+
+1. INTRODUCTION
+
+Phishing is a common cybersecurity threat in which attackers send fraudulent emails to
+trick users into revealing passwords, financial information, or other sensitive data.
+Phishing emails often use urgent language, suspicious links, fake account warnings, and
+requests for personal information.
+
+This project develops a machine learning based Phishing Email Detection Model using
+Python and Scikit-learn. The system analyzes email subject and body text together with
+URL and suspicious-keyword features and classifies an email as either "Phishing" or
+"Safe".
+
+2. PROBLEM STATEMENT
+
+Traditional email filtering systems may fail when attackers create new phishing messages
+or change the wording of existing attacks. A machine learning model can learn patterns
+from previously labelled phishing and legitimate emails and use those patterns to
+classify new messages.
+
+The problem addressed by this project is to develop a simple, understandable and
+practical machine learning model that can automatically identify suspicious emails.
+
+3. OBJECTIVES
+
+The main objectives are:
+
+• To create a dataset containing phishing and legitimate emails.
+• To preprocess email subject and body text.
+• To extract useful textual and security-related features.
+• To use TF-IDF for converting text into numerical features.
+• To identify URLs and suspicious phishing-related keywords.
+• To train a Logistic Regression classification model.
+• To classify emails as Phishing or Safe.
+• To calculate accuracy, precision, recall and F1-score.
+• To generate and display a confusion matrix.
+• To provide a prediction function for new emails.
+
+4. TECHNOLOGIES USED
+
+Programming Language:
+Python
+
+Libraries:
+• Pandas
+• Scikit-learn
+• Matplotlib
+• Regular Expressions (re)
+
+Machine Learning:
+• TF-IDF Vectorization
+• Logistic Regression
+
+Development Environment:
+• Visual Studio Code / Python IDLE / PyCharm
+• Command Prompt or Terminal
+• GitHub for source-code submission
+
+5. SYSTEM REQUIREMENTS
+
+Hardware:
+• Computer or laptop
+• Minimum 4 GB RAM recommended
+• Basic processor
+• Internet connection for installing Python packages
+
+Software:
+• Python 3.x
+• Pandas
+• Scikit-learn
+• Matplotlib
+• GitHub account
+
+6. DATASET
+
+The project uses a labelled CSV dataset containing email subjects, email bodies and
+classification labels.
+
+The dataset contains two classes:
+
+1. Phishing
+2. Safe
+
+Example phishing email:
+"Your account will be suspended today. Verify your account immediately."
+
+Example safe email:
+"Hi team, our project meeting is scheduled for tomorrow at 10 AM."
+
+For an academic demonstration, a small sample dataset is included with the project.
+For real-world deployment, a much larger and diverse dataset should be used.
+
+7. FEATURE EXTRACTION
+
+The system extracts several features from every email.
+
+7.1 Email Text
+
+The subject and body are combined into a single text field.
+
+7.2 URL Count
+
+The program identifies links beginning with HTTP/HTTPS or common web-address patterns.
+A high number of unexpected links can be an indicator of phishing.
+
+7.3 Suspicious Word Count
+
+The program checks for words commonly found in phishing messages, including:
+
+• urgent
+• verify
+• password
+• account
+• suspended
+• click
+• winner
+• prize
+• bank
+• login
+• security
+• claim
+
+7.4 Exclamation Count
+
+Excessive use of exclamation marks may indicate urgency or aggressive language.
+
+7.5 Digit Count
+
+The number of digits in the message is counted as an additional numerical feature.
+
+8. TEXT PREPROCESSING
+
+The subject and body are combined and converted into a form suitable for machine
+learning.
+
+The project uses TF-IDF (Term Frequency-Inverse Document Frequency) to represent
+important words and word combinations numerically.
+
+TF-IDF gives higher importance to terms that are useful for distinguishing one class
+of documents from another.
+
+The model also uses word pairs (bigrams) in addition to individual words (unigrams).
+
+9. MACHINE LEARNING ALGORITHM
+
+The project uses Logistic Regression.
+
+Logistic Regression is a supervised machine learning algorithm commonly used for binary
+classification. It estimates the probability that an input belongs to a particular
+class.
+
+In this project, the two classes are:
+
+• Phishing
+• Safe
+
+The model is trained using labelled emails and then used to predict the class of unseen
+emails.
+
+10. SYSTEM WORKFLOW
+
+The overall workflow is:
+
+Email Input
+     ↓
+Subject and Body Combination
+     ↓
+Text Feature Extraction
+     ↓
+TF-IDF Vectorization
+     ↓
+URL Feature Extraction
+     ↓
+Suspicious Keyword Analysis
+     ↓
+Additional Numeric Features
+     ↓
+Logistic Regression
+     ↓
+Prediction
+     ↓
+Phishing / Safe
+
+11. TRAINING AND TESTING
+
+The dataset is divided into training and testing sets.
+
+In this project, approximately 70% of the data is used for training and 30% is used
+for testing.
+
+The training data is used to learn patterns, while the testing data is used to
+evaluate how well the trained model works on previously unseen emails.
+
+A fixed random state is used so that the experiment can be reproduced.
+
+12. MODEL EVALUATION
+
+The following evaluation measures are displayed by the program:
+
+Accuracy:
+Measures the proportion of correctly classified emails.
+
+Precision:
+Measures how many emails predicted as a particular class were actually members of
+that class.
+
+Recall:
+Measures how many actual emails from a class were correctly detected.
+
+F1-score:
+Provides a combined measure of precision and recall.
+
+Confusion Matrix:
+Shows correct and incorrect predictions for each class.
+
+The exact numerical accuracy depends on the dataset used. The included demonstration
+dataset is small and should not be treated as a realistic benchmark.
+
+13. CONFUSION MATRIX
+
+The program generates a confusion matrix using Scikit-learn's
+ConfusionMatrixDisplay.
+
+The matrix contains:
+
+• True Safe predictions
+• False Phishing predictions
+• False Safe predictions
+• True Phishing predictions
+
+The matrix is also saved as:
+
+confusion_matrix.png
+
+14. SAMPLE PREDICTION
+
+The project contains a function that can classify a new email.
+
+Example:
+
+Subject:
+Urgent account verification required
+
+Body:
+Your account will be suspended today. Verify your password immediately at
+http://secure-login-example.com
+
+Expected type of result:
+
+Prediction: Phishing
+
+The program also displays the prediction confidence produced by the trained model.
+
+15. ADVANTAGES
+
+• Simple and easy to understand.
+• Uses a standard machine learning algorithm.
+• Combines text and security-related features.
+• Automatically classifies emails.
+• Provides measurable evaluation results.
+• Generates a confusion matrix.
+• Can be extended with larger datasets.
+• Suitable for an academic cybersecurity project.
+
+16. LIMITATIONS
+
+• The included demonstration dataset is small.
+• Keyword-based features alone cannot detect every phishing attack.
+• Attackers can change wording and URLs.
+• The model does not independently verify domain reputation.
+• The system does not analyze email headers in depth.
+• Real-world accuracy requires a large and representative dataset.
+• Machine learning predictions are not guaranteed to be correct.
+
+17. FUTURE ENHANCEMENTS
+
+The project can be improved by:
+
+• Using a much larger real-world phishing email dataset.
+• Adding sender and domain analysis.
+• Checking URL reputation.
+• Extracting email header features.
+• Detecting shortened and suspicious URLs.
+• Using Random Forest or Support Vector Machine models.
+• Comparing several machine learning algorithms.
+• Applying deep learning or transformer-based language models.
+• Developing a web-based interface.
+• Integrating the detector with an email security gateway.
+
+18. CONCLUSION
+
+The Phishing Email Detection Model demonstrates how machine learning can be used to
+identify suspicious email messages. The project combines TF-IDF based text analysis
+with URL, suspicious-word, punctuation and digit features.
+
+Logistic Regression is used to learn patterns from labelled phishing and legitimate
+emails. The model is evaluated using accuracy, classification report and confusion
+matrix.
+
+The project provides a practical foundation for an academic phishing detection system.
+With a larger dataset and additional security intelligence such as sender analysis,
+domain reputation and advanced natural language processing, the system could be
+developed into a more robust real-world phishing detection solution.
+
+19. PROJECT FILES
+
+The project contains:
+
+• phishing_email_detector.py - Main machine learning program.
+• email_predictor.py - Interactive new-email prediction program.
+• emails.csv - Sample labelled dataset.
+• requirements.txt - Required Python libraries.
+• README.md - Project usage instructions.
+• PROJECT_REPORT.txt - This project report.
+
+20. HOW TO RUN
+
+Install the required packages:
+
+python -m pip install -r requirements.txt
+
+Run the main program:
+
+python phishing_email_detector.py
+
+Run the interactive email checker:
+
+python email_predictor.py
+
+21. GITHUB SUBMISSION
+
+The project files can be uploaded to a GitHub repository named:
+
+phishing-email-detection
+
+Suggested repository description:
+
+Machine learning based phishing email detection system using Python and Scikit-learn.
+
+22. REFERENCES
+
+1. Scikit-learn documentation - Machine learning tools for Python.
+2. Python documentation - Python programming language.
+3. Pandas documentation - Data analysis and manipulation.
+4. Matplotlib documentation - Python visualization library.
+5. Research literature on machine learning and phishing email detection.
